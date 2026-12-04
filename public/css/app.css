@@ -1,0 +1,14 @@
+/* Color corporativo con contraste suficiente sobre texto blanco, WCAG AA */
+.bg-bookswap {
+    background-color: #1f4e5f;
+}
+
+/* Foco visible para navegar con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f0ad4e;
+    outline-offset: 2px;
+}
