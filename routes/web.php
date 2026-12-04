@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ModeracionController;
+use App\Http\Controllers\Admin\PanelController;
+use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ComentarioController;
 use App\Http\Controllers\InicioController;
@@ -34,6 +37,21 @@ Route::middleware('auth')->group(function () {
     Route::resource('prestamos', PrestamoController::class)->only(['show', 'update', 'destroy']);
 
     Route::post('/libros/{libro}/comentarios', [ComentarioController::class, 'store'])->name('comentarios.store');
+
+    /*
+    | PANEL DE ADMINISTRACIÓN: solo rol admin
+    */
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', [PanelController::class, 'index'])->name('panel');
+        Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+        Route::patch('/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('usuarios.update');
+        Route::delete('/usuarios/{usuario}', [UsuarioController::class, 'destroy'])->name('usuarios.destroy');
+        Route::get('/libros', [ModeracionController::class, 'libros'])->name('libros');
+        Route::get('/prestamos', [ModeracionController::class, 'prestamos'])->name('prestamos');
+        Route::get('/comentarios', [ModeracionController::class, 'comentarios'])->name('comentarios');
+        Route::patch('/comentarios/{comentario}', [ModeracionController::class, 'alternarComentario'])->name('comentarios.alternar');
+        Route::delete('/comentarios/{comentario}', [ModeracionController::class, 'borrarComentario'])->name('comentarios.destroy');
+    });
 });
 
 // El detalle va al final para que /libros/create no se confunda con /libros/{libro}
